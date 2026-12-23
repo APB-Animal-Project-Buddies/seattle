@@ -1,48 +1,19 @@
 import { NextResponse } from "next/server";
 
-const subdomain = process.env.NHOST_SUBDOMAIN;
-const region = process.env.NHOST_REGION;
-const adminSecret = process.env.NHOST_GRAPHQL_SECRET;
-const graphqlUrl = `https://${subdomain}.hasura.${region}.nhost.run/v1/graphql`;
+// Temporary stub: impact numbers are entered by hand instead of read from the
+// project metrics in Nhost. To go back to live data, restore the
+// latest_project_metrics_aggregate query from git history.
 
-export async function GET() {
-  type MetricsResponse = {
-    latest_project_metrics_aggregate: {
-      aggregate: {
-        sum: {
-          total_views: number | null;
-        };
-      };
-    };
-  };
+// Funds raised: $6,600 + $4,241 + $200 from other sources.
+const DOLLARS_RAISED = 6600 + 4241 + 200;
+// Live tracked views on 2026-12-23 (236,436) + 30,000 untracked reach.
+const PEOPLE_REACHED = 236436 + 30000;
 
-  const response = await fetch(graphqlUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-hasura-admin-secret": adminSecret || "",
-    },
-    body: JSON.stringify({
-      query: `query GetImpactMetrics {
-        latest_project_metrics_aggregate {
-          aggregate {
-            sum {
-              total_views
-            }
-          }
-        }
-      }`,
-    }),
-  });
-
-  const result = (await response.json()) as { data?: MetricsResponse };
-  const totalViews =
-    result.data?.latest_project_metrics_aggregate?.aggregate?.sum?.total_views ?? 200000;
-
+export function GET() {
   return NextResponse.json({
     metrics: {
-      dollarsRaised: 4220,
-      peopleReached: totalViews,
+      dollarsRaised: DOLLARS_RAISED,
+      peopleReached: PEOPLE_REACHED,
     },
   });
 }
