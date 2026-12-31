@@ -3,8 +3,8 @@ import { graphql } from "@/lib/nhost";
 
 export const dynamic = "force-dynamic";
 
-// Funds raised, entered by hand: $6,600 + $4,241 + $200 from other sources.
-const DOLLARS_RAISED = 6600 + 4241 + 200;
+// Funds raised, entered by hand: $4,126 from Photos for Impact, $11,915 from CMA.
+const DOLLARS_RAISED = 4126 + 11915;
 // Reach the metrics scraper doesn't track, entered by hand.
 const UNTRACKED_REACH = 30_000;
 // Shown if Nhost can't be reached: Chicken Nor Egg's reported views on 2026-12-31.
