@@ -760,6 +760,12 @@ a.location-badge:hover {
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
 }
 
+.project-icon img,
+.project-modal-icon img {
+    height: 1.25em;
+    vertical-align: middle;
+}
+
 .project-card h3 {
     font-size: 1.65rem;
     margin-bottom: 16px;
@@ -2335,5 +2341,223 @@ footer .contact-email a:hover {
 
     .carousel-nav.next {
         right: 6px;
+    }
+}
+
+/* ========================================
+   Mailing list signup (hero form + dialog)
+   ======================================== */
+
+.signup {
+    max-width: 480px;
+    margin: 36px auto 0;
+    /* Clear the fixed nav when jumped to. */
+    scroll-margin-top: 90px;
+}
+
+.signup h2 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.signup-row {
+    display: flex;
+    gap: 8px;
+}
+
+.signup input,
+.signup-footer input {
+    flex: 1;
+    /* Inputs have a wide default size that would stretch the hero on phones. */
+    width: 0;
+    min-width: 0;
+    padding: 12px 18px;
+    font: inherit;
+    color: var(--text-dark);
+    background: var(--bg-white);
+    border: 1px solid #a08a80;
+    border-radius: 50px;
+}
+
+.signup button,
+.signup-footer button,
+.signup-done button {
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text-light);
+    background: var(--primary-color);
+    border: 0;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.signup button:hover,
+.signup-footer button:hover,
+.signup-done button:hover {
+    background: var(--primary-light);
+}
+
+.signup-footer button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.signup :focus-visible,
+.signup-dialog :focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.signup-dialog [tabindex="-1"]:focus {
+    outline: none;
+}
+
+.signup-note {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.signup-dialog {
+    width: min(680px, calc(100% - 32px));
+    max-height: 88vh;
+    margin: auto;
+    border: 0;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-dark);
+    overflow: hidden;
+}
+
+.signup-dialog::backdrop {
+    background: rgba(74, 42, 31, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+/* The list scrolls; the heading and the submit row stay in view. */
+#signup-details {
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    padding: 28px 28px 24px;
+}
+
+.signup-dialog [hidden] {
+    display: none !important;
+}
+
+.signup-dialog h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    padding-right: 40px;
+}
+
+.signup-hint {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.signup-projects {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 16px 0;
+    border-block: 1px solid rgba(107, 62, 46, 0.15);
+}
+
+.signup-project {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 12px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #444;
+    cursor: pointer;
+}
+
+.signup-project + .signup-project {
+    border-top: 1px solid rgba(107, 62, 46, 0.1);
+}
+
+.signup-project:has(input:checked) {
+    background: var(--peach-light);
+}
+
+.signup-project input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--purple-dark);
+}
+
+.signup-project strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.signup-trap {
+    position: absolute;
+    left: -9999px;
+}
+
+.signup-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.signup-error {
+    flex-basis: 100%;
+    color: #b3261e;
+    font-weight: 600;
+}
+
+.signup-error:empty {
+    display: none;
+}
+
+.signup-done {
+    padding: 40px 28px;
+    text-align: center;
+}
+
+.signup-done h3 {
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+.signup-done a {
+    color: var(--purple-dark);
+    font-weight: 600;
+}
+
+.signup-done button {
+    margin-top: 24px;
+}
+
+/* Tablets: the full nav doesn't fit beside the text logo, so rely on the round one. */
+@media (min-width: 769px) and (max-width: 980px) {
+    .nav-logo {
+        display: none;
+    }
+
+    .nav-links a {
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .signup-footer input,
+    .signup-footer button {
+        flex: 1 1 100%;
     }
 }

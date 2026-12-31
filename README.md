@@ -102,6 +102,7 @@ The server runs on `http://localhost:3000` by default.
 | `GET /api/health` | Health check |
 | `GET /api/impact` | Impact metrics |
 | `GET /api/projects` | Projects list |
+| `POST /api/signup` | Mailing list signup with project interests (`mailing_list_signups` table) |
 
 ## Deployment
 
@@ -216,6 +217,14 @@ The `.gs` files here are copies for version control — nothing pushes them to t
 so re-paste after editing.
 
 [projects-sheet]: https://docs.google.com/spreadsheets/d/1b2R5Qdnx8CwC-TjFKZ-T0DfZij5hE2zoPNKeHlT17Ro/edit?gid=1901933999
+
+## Mailing list signups
+
+The "Get involved" form on the landing page asks for an email, then opens a modal to pick
+projects. It posts to `POST /api/signup`, which saves to the `mailing_list_signups`
+table in Nhost (created by `1786800000000_create_mailing_list_signups` in the
+`backend_migrations` submodule). Signing up again with the same email updates that row.
+Browse or export the list from the Nhost dashboard's database view.
 
 ## Customization
 

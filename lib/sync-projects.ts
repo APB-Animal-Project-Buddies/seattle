@@ -32,6 +32,7 @@ const HANDLE_OVERRIDES: Record<string, string> = {
   coffeebuddy: "coffee-buddy",
   "grassroots-social-platform-for-social-good": "grassroots",
   "sanctuary-sim-working-title": "sanctuary-sim",
+  "sanctuary-simulator": "sanctuary-sim",
   "we-the-free-seattle-chapter": "we-the-free-seattle",
   "stickering-in-the-seattle-area": "stickering-seattle",
 };
