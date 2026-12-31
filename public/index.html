@@ -46,6 +46,7 @@
           <span class="nav-toggle-bar"></span>
         </button>
         <ul class="nav-links">
+          <li><a href="#get-involved">Get Involved</a></li>
           <li><a href="/open-ideas">Open Ideas</a></li>
           <li><a href="/start-a-chapter">Start a Chapter</a></li>
           <li><a href="/job-boards">Job Boards</a></li>
@@ -66,7 +67,7 @@
           <span class="impact-label">Dollars raised for animals</span>
         </div>
         <div class="impact-metric">
-          <span class="impact-number" data-target="266436">266436</span>
+          <span class="impact-number" data-target="860000">860000</span>
           <span class="impact-label">People reached</span>
         </div>
       </div>
@@ -86,6 +87,15 @@
                 <a href="https://discord.gg/cwGupyT9Zc" class="cta-button outline" target="_blank" rel="noopener">Join Our Community</a>
                 <a href="https://grassroots.to/events/203c44d3-5580-4f96-9d16-3f899d60f25e" class="cta-button outline" target="_blank" rel="noopener">Find Our Meetups</a>
             </div>
+
+            <form class="signup" id="get-involved">
+                <h2><label for="signup-email">Get Involved</label></h2>
+                <div class="signup-row">
+                    <input type="email" id="signup-email" name="email" placeholder="Your email" autocomplete="email" maxlength="254" enterkeyhint="next" required />
+                    <button type="submit">Pick projects</button>
+                </div>
+                <p class="signup-note">Join the mailing list and choose the projects you'd like to help with.</p>
+            </form>
 
             <div class="hero-chapters" id="chapters">
                 <h2>Chapters</h2>
@@ -165,6 +175,34 @@
       </div>
     </div>
 
+    <!-- Mailing list signup, step two (opened by the Get Involved form) -->
+    <dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-dialog-title">
+      <form id="signup-details">
+        <button class="project-modal-close" type="button" aria-label="Close" data-close-signup>&times;</button>
+        <h3 id="signup-dialog-title" tabindex="-1">Which projects interest you?</h3>
+        <p class="signup-hint">Pick as many as you like, or none to just get updates.</p>
+
+        <div class="signup-projects" id="signup-projects" role="group" aria-labelledby="signup-dialog-title"></div>
+
+        <!-- Honeypot: hidden from people, filled in by bots. -->
+        <div class="signup-trap" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="signup-footer">
+          <input type="text" name="name" placeholder="Your name (optional)" aria-label="Your name (optional)" autocomplete="name" maxlength="200" />
+          <button type="submit">Sign me up</button>
+          <p class="signup-error" id="signup-error" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="signup-done" id="signup-done" hidden>
+        <h3 tabindex="-1">You're on the list!</h3>
+        <p>Thanks for signing up. In the meantime, <a href="https://discord.gg/cwGupyT9Zc" target="_blank" rel="noopener">come say hi on Discord</a>.</p>
+        <button type="button" data-close-signup>Done</button>
+      </div>
+    </dialog>
+
     <script>
       // Nav toggle
       document.querySelector('.nav-toggle').addEventListener('click', function() {
@@ -202,9 +240,8 @@
         'vishnus-thoughts': '💭',
         'viniths-thoughts': '📖',
         'coffee-buddy': '☕',
-        'just-another-day-at-work': '🏢',
         'the-chicken-coup': '🐓',
-        'grassroots': '🌾',
+        'grassroots': '🌱',
         'ahead-of-the-menu': '🍽️',
         'time-for-impact': '⏳',
         'the-hatchery-fund': '🥚',
@@ -213,6 +250,7 @@
         'stickering-seattle': '🏷️',
         'rate-my-shopping-cart': '🛒',
         'photos-for-impact': '📸',
+        'plant-based-treaty-seattle': '📜',
       };
 
       // Project data is authored in a Google Sheet and synced to the database, so it
@@ -236,14 +274,15 @@
           .join(' ');
       }
 
-      // Preferred display order — these appear first in the carousel
-      const preferredOrder = [
-        'ahimsa-in-action',
-        'clean-meat-alliance',
-        'the-chicken-coup',
-        'chicken-nor-egg',
-        'coffee-buddy',
-      ];
+      // Fisher-Yates, so every order is equally likely.
+      function shuffle(items) {
+        const shuffled = [...items];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+      }
 
       // Fetch and render projects
       async function loadProjects() {
@@ -268,20 +307,14 @@
             return;
           }
 
-          // Sort projects: preferred ones first (in order), then the rest
-          const sorted = [...data.projects].sort((a, b) => {
-            const ai = preferredOrder.indexOf(a.project_handle);
-            const bi = preferredOrder.indexOf(b.project_handle);
-            if (ai !== -1 && bi !== -1) return ai - bi;
-            if (ai !== -1) return -1;
-            if (bi !== -1) return 1;
-            return 0;
-          });
+          // A new order on every visit, so no project is always first. The signup
+          // dialog lists projects in this same order.
+          const shuffled = shuffle(data.projects);
 
           // Render project cards. The description is clamped to three lines by CSS so
           // every card is the same height; the full record lives in the modal.
           projectsByHandle.clear();
-          carousel.innerHTML = sorted.map(project => {
+          carousel.innerHTML = shuffled.map(project => {
             projectsByHandle.set(project.project_handle, project);
 
             const icon = projectIcons[project.project_handle] || '🌱';
@@ -320,7 +353,96 @@
       }
 
       // Load projects on page load
-      loadProjects();
+      const projectsLoaded = loadProjects();
+
+      // --- Mailing list signup: email on the page, then projects in a dialog ---
+      const signupForm = document.getElementById('get-involved');
+      const signupDialog = document.getElementById('signup-dialog');
+      const signupDetails = document.getElementById('signup-details');
+      const signupProjects = document.getElementById('signup-projects');
+      const signupError = document.getElementById('signup-error');
+      const signupDone = document.getElementById('signup-done');
+
+      async function renderSignupProjects() {
+        // Already filled in: keep what was ticked if the dialog is reopened.
+        if (signupProjects.querySelector('input')) return;
+
+        signupProjects.innerHTML = '<p class="signup-hint">Loading projects...</p>';
+        await projectsLoaded;
+        if (projectsByHandle.size === 0) {
+          signupProjects.innerHTML =
+            '<p class="signup-hint">We couldn\'t load the projects, but you can still join the mailing list.</p>';
+          return;
+        }
+        signupProjects.innerHTML = Array.from(projectsByHandle.values()).map(project => `
+          <label class="signup-project">
+            <input type="checkbox" name="projects" value="${escapeHtml(project.project_handle)}" />
+            <span>
+              <strong>${escapeHtml(project.project_name || formatProjectName(project.project_handle))}</strong>
+              ${escapeHtml(project.project_description)}
+            </span>
+          </label>
+        `).join('');
+      }
+
+      signupForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        signupError.textContent = '';
+        signupDetails.hidden = false;
+        signupDone.hidden = true;
+        renderSignupProjects();
+        signupDialog.showModal();
+        document.getElementById('signup-dialog-title').focus();
+        document.body.classList.add('modal-open');
+        if (carouselControls) carouselControls.pause();
+      });
+
+      signupDialog.addEventListener('click', (event) => {
+        // A click on the dialog element itself is a click on its backdrop.
+        if (event.target === signupDialog || event.target.closest('[data-close-signup]')) {
+          signupDialog.close();
+        }
+      });
+
+      signupDialog.addEventListener('close', () => {
+        document.body.classList.remove('modal-open');
+        if (carouselControls) carouselControls.resume();
+      });
+
+      signupDetails.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = signupDetails.querySelector('button[type="submit"]');
+        const details = new FormData(signupDetails);
+        signupError.textContent = '';
+        button.disabled = true;
+
+        try {
+          const response = await fetch('/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: signupForm.elements.email.value,
+              name: details.get('name'),
+              website: details.get('website'),
+              projects: details.getAll('projects'),
+            }),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            signupError.textContent = result.error || 'Something went wrong. Please try again.';
+            return;
+          }
+          signupForm.reset();
+          signupDetails.reset();
+          signupDetails.hidden = true;
+          signupDone.hidden = false;
+          signupDone.querySelector('h3').focus();
+        } catch (error) {
+          signupError.textContent = "Couldn't reach the server. Please check your connection and try again.";
+        } finally {
+          button.disabled = false;
+        }
+      });
 
       // --- Project detail modal ---
       const modal = document.getElementById('project-modal');
