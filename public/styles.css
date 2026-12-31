@@ -760,6 +760,12 @@ a.location-badge:hover {
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
 }
 
+.project-icon img,
+.project-modal-icon img {
+    height: 1.25em;
+    vertical-align: middle;
+}
+
 .project-card h3 {
     font-size: 1.65rem;
     margin-bottom: 16px;

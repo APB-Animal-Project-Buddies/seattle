@@ -230,7 +230,8 @@
         });
       });
 
-      // Icon mapping for projects
+      // Icon mapping for projects: an emoji, or an <img> for projects with a logo.
+      // Inserted as HTML, so only ever put markup written here in it.
       const projectIcons = {
         'chicken-nor-egg': '🐔',
         'ahimsa-in-action': '🕊️',
@@ -250,7 +251,7 @@
         'stickering-seattle': '🏷️',
         'rate-my-shopping-cart': '🛒',
         'photos-for-impact': '📸',
-        'plant-based-treaty-seattle': '📜',
+        'plant-based-treaty-seattle': '<img src="/assets/plant-based-treaty.png" alt="" draggable="false" />',
       };
 
       // Project data is authored in a Google Sheet and synced to the database, so it
@@ -482,7 +483,7 @@
         clearTimeout(modalHideTimer);
         modalOpener = opener || null;
 
-        modalIcon.textContent = projectIcons[handle] || '🌱';
+        modalIcon.innerHTML = projectIcons[handle] || '🌱';
         modalTitle.textContent = project.project_name || formatProjectName(handle);
 
         // Status and category are free text in the sheet; category often holds a
