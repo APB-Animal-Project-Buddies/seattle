@@ -575,8 +575,33 @@ a.location-badge:hover {
 
 /* Impact banner (top of the home page) */
 .impact {
+    position: relative;
     background: var(--peach);
     padding: 12px 20px;
+}
+
+.impact-social {
+    position: absolute;
+    top: 50%;
+    right: max(12px, calc((100% - 1176px) / 2));
+    display: flex;
+    transform: translateY(-50%);
+}
+
+.impact-social a {
+    padding: 8px;
+    color: var(--primary-color);
+}
+
+.impact-social a:hover {
+    color: var(--accent-color);
+}
+
+.impact-social svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
 }
 
 .impact-metrics {
@@ -1561,6 +1586,24 @@ footer .contact-email a:hover {
     text-decoration: underline;
 }
 
+footer .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+footer .social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+footer .social-links svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
 /* Animations */
 @keyframes fadeInUp {
     from {
@@ -1645,8 +1688,23 @@ footer .contact-email a:hover {
         font-size: 2.3rem;
     }
 
+    /* Not enough room to centre the numbers: put the icons beside them. */
+    .impact {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-right: 12px;
+    }
+
     .impact-metrics {
+        flex: 1;
+        justify-content: flex-start;
         gap: 4px 24px;
+    }
+
+    .impact-social {
+        position: static;
+        transform: none;
     }
 
     .impact-number {
