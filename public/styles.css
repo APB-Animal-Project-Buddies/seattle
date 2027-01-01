@@ -2603,6 +2603,11 @@ footer .social-links svg {
 
 /* Tablets: the full nav doesn't fit beside the text logo, so rely on the round one. */
 @media (min-width: 769px) and (max-width: 980px) {
+    /* Keep the numbers clear of the social icons. */
+    .impact {
+        padding-right: 104px;
+    }
+
     .nav-logo {
         display: none;
     }
@@ -2618,4 +2623,9 @@ footer .social-links svg {
     .signup-footer button {
         flex: 1 1 100%;
     }
+}
+
+/* Let the long email address wrap on very small phones. */
+.chapter-projects-content a {
+    overflow-wrap: anywhere;
 }
